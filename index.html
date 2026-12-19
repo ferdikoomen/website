@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+        <title>Madebyferdi.com</title>
+
+        <link rel="preload" href="/static/fonts/SourceSansPro-ExtraLight.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+        <link rel="preload" href="/static/fonts/SourceSansPro-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+        <link rel="preload" href="/static/fonts/SourceSansPro-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+
+        <meta name="locale" content="en"/>
+        <meta name="robots" content="index, follow"/>
+
+        <meta name="description" content="Ferdi Koomen, freelance developer"/>
+        <meta name="keywords" content="Ferdi Koomen, Developer, React, Angular, TypeScript"/>
+
+        <link rel="canonical" href="https://madebyferdi.com"/>
+
+        <link rel="icon" type="image/png" sizes="16x16" href="/static/gfx/favicon-16x16.png"/>
+        <link rel="icon" type="image/png" sizes="32x32" href="/static/gfx/favicon-32x32.png"/>
+        <link rel="icon" type="image/png" sizes="96x96" href="/static/gfx/favicon-96x96.png"/>
+        <link rel="icon" type="image/png" sizes="194x194" href="/static/gfx/favicon-194x194.png"/>
+
+        <style>
+            @font-face {
+                font-family: "Source Sans Pro";
+                font-weight: 200;
+                font-display: fallback;
+                src: url("/static/fonts/SourceSansPro-ExtraLight.woff2") format("woff2");
+            }
+
+            @font-face {
+                font-family: "Source Sans Pro";
+                font-weight: 400;
+                font-display: fallback;
+                src: url("/static/fonts/SourceSansPro-Regular.woff2") format("woff2");
+            }
+
+            @font-face {
+                font-family: "Source Sans Pro";
+                font-weight: 700;
+                font-display: fallback;
+                src: url("/static/fonts/SourceSansPro-Bold.woff2") format("woff2");
+            }
+
+            /* Arial adjusted to the metrics of Source Sans Pro, minimizes the layout shift when the web font is swapped in */
+            @font-face {
+                font-family: "Source Sans Pro Fallback";
+                font-weight: 100 500;
+                src: local("Arial"), local("ArialMT");
+                ascent-override: 104.9445%;
+                descent-override: 29.1157%;
+                line-gap-override: 0%;
+                size-adjust: 93.7639%;
+            }
+
+            @font-face {
+                font-family: "Source Sans Pro Fallback";
+                font-weight: 600 900;
+                src: local("Arial Bold"), local("Arial-BoldMT");
+                ascent-override: 104.9445%;
+                descent-override: 29.1157%;
+                line-gap-override: 0%;
+                size-adjust: 93.7639%;
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+                -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+            }
+
+            html,
+            body {
+                font-family: "Source Sans Pro", "Source Sans Pro Fallback", "Helvetica Neue", Helvetica, Arial, sans-serif;
+                font-size: 15px;
+                font-weight: 400;
+                line-height: 22px;
+                text-align: left;
+                color: #111111;
+                background: #F5F5F5;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            h1,
+            p,
+            ul,
+            ol {
+                display: block;
+                margin: 22px 0;
+                padding: 0;
+                max-width: 540px;
+            }
+
+            li {
+                margin: 0;
+                padding: 0;
+            }
+
+            strong {
+                font-weight: 700;
+            }
+
+            a {
+                white-space: nowrap;
+                color: inherit;
+                text-decoration: none;
+                text-decoration-skip-ink: auto;
+                touch-action: manipulation;
+            }
+
+            a:hover,
+            a:focus {
+                text-decoration: underline;
+            }
+
+            a.btn:hover,
+            a.btn:focus {
+                text-decoration: none;
+            }
+
+            .container {
+                width: 100%;
+                margin: 0 auto;
+                background: white;
+            }
+
+            .intro {
+                padding: 0 20px 66px;
+            }
+
+            .intro > h1 {
+                margin: 0;
+                padding: 110px 0 44px;
+                font-size: 60px;
+                font-weight: 200;
+                line-height: 60px;
+            }
+
+            .intro > p.lead {
+                font-size: 18px;
+                line-height: 24px;
+            }
+
+            .intro > ol {
+                list-style: none;
+            }
+
+            .intro > ol > li {
+                position: relative;
+                margin-left: 20px;
+            }
+
+            .intro > ol > li::before {
+                content: "✓";
+                position: absolute;
+                left: -20px;
+                color: #33CC33;
+                font-family: Arial, sans-serif;
+                font-weight: bold;
+            }
+
+            .intro > ul {
+                list-style: none;
+                margin-top: 44px;
+            }
+
+            .intro > ul > li {
+                display: block;
+                margin-bottom: 12px;
+            }
+
+            .btn {
+                display: inline-block;
+                width: 100%;
+                height: 44px;
+                padding: 0 10px;
+                text-decoration: none;
+                text-align: center;
+                vertical-align: middle;
+                white-space: nowrap;
+                outline: none;
+                border-radius: 22px;
+                font-weight: 700;
+                font-size: 15px;
+                line-height: 44px;
+                color: white;
+                cursor: pointer;
+                user-select: none;
+                -webkit-touch-callout: none;
+            }
+
+            .btn > svg {
+                display: inline-block;
+                position: relative;
+                top: 5px;
+                width: 20px;
+                height: 20px;
+                margin-right: 6px;
+                fill: white;
+            }
+
+            .btn-linkedin {
+                background: #1178B3;
+            }
+
+            .btn-linkedin:focus-visible {
+                box-shadow: 0 0 0 3px rgba(17, 120, 179, 0.5);
+            }
+
+            .btn-github {
+                background: #24292E;
+            }
+
+            .btn-github:focus-visible {
+                box-shadow: 0 0 0 3px rgba(36, 41, 46, 0.5);
+            }
+
+            @media screen and (min-width: 480px) {
+                .intro {
+                    padding: 0 60px 88px;
+                }
+
+                .intro > ul > li {
+                    display: inline-block;
+                }
+
+                .intro > ul > li:not(:last-child) {
+                    margin-right: 12px;
+                }
+
+                .btn {
+                    width: auto;
+                    height: 32px;
+                    padding: 0 20px;
+                    line-height: 32px;
+                    border-radius: 16px;
+                    font-size: 14px;
+                }
+            }
+
+            @media screen and (min-width: 740px) {
+                .container {
+                    width: 740px;
+                }
+
+                .intro > h1 {
+                    padding: 176px 0 66px;
+                }
+            }
+
+            @media screen and (min-width: 1000px) {
+                .container {
+                    width: 1000px;
+                }
+
+                .intro {
+                    padding: 0 80px 88px;
+                }
+            }
+
+            @media screen and (min-width: 1280px) {
+                .container {
+                    width: 1280px;
+                }
+            }
+
+            @media screen and (min-width: 1560px) {
+                .container {
+                    width: 1560px;
+                }
+            }
+
+            @media screen and (min-width: 1840px) {
+                .container {
+                    width: 1840px;
+                }
+            }
+
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            @media print {
+                html,
+                body {
+                    background: white;
+                }
+
+                .btn {
+                    display: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="container">
+            <header class="intro">
+                <h1 id="message">Hello,</h1>
+                <p class="lead">
+                    Hey there, I'm Ferdi Koomen, a freelance developer with over 20 years of experience managing and developing complex technical projects.
+                </p>
+                <p>
+                    <strong>About me</strong>
+                </p>
+                <ol>
+                    <li>Experienced in a wide range of technologies including React, Angular, TypeScript, JavaScript, Jest, Cypress, Node.js, Docker, AWS, and more.</li>
+                    <li>Comfortable in leading technical workshops, defining solution architectures.</li>
+                    <li>Skilled in managing multidisciplinary teams and delivering projects within tight deadlines.</li>
+                    <li>Strong communication and collaboration abilities.</li>
+                </ol>
+                <p>
+                    Feel free to drop an email to <a href="mailto:info@madebyferdi.com">info@madebyferdi.com</a>
+                </p>
+                <ul>
+                    <li>
+                        <a href="https://linkedin.com/in/ferdikoomen" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
+                            <svg width="20" height="20" viewBox="0 0 1792 1792" aria-hidden="true">
+                                <path d="M365 1414h231v-694h-231v694zm246-908q-1-52-36-86t-93-34-94.5 34-36.5 86q0 51 35.5 85.5t92.5 34.5h1q59 0 95-34.5t36-85.5zm585 908h231v-398q0-154-73-233t-193-79q-136 0-209 117h2v-101h-231q3 66 0 694h231v-388q0-38 7-56 15-35 45-59.5t74-24.5q116 0 116 157v371zm468-998v960q0 119-84.5 203.5t-203.5 84.5h-960q-119 0-203.5-84.5t-84.5-203.5v-960q0-119 84.5-203.5t203.5-84.5h960q119 0 203.5 84.5t84.5 203.5z"/>
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/ferdikoomen" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+                            <svg width="20" height="20" viewBox="0 0 1792 1792" aria-hidden="true">
+                                <path d="M896 128q209 0 385.5 103t279.5 279.5 103 385.5q0 251-146.5 451.5t-378.5 277.5q-27 5-40-7t-13-30q0-3 .5-76.5t.5-134.5q0-97-52-142 57-6 102.5-18t94-39 81-66.5 53-105 20.5-150.5q0-119-79-206 37-91-8-204-28-9-81 11t-92 44l-38 24q-93-26-192-26t-192 26q-16-11-42.5-27t-83.5-38.5-85-13.5q-45 113-8 204-79 87-79 206 0 85 20.5 150t52.5 105 80.5 67 94 39 102.5 18q-39 36-49 103-21 10-45 15t-57 5-65.5-21.5-55.5-62.5q-19-32-48.5-52t-49.5-24l-20-3q-21 0-29 4.5t-5 11.5 9 14 13 12l7 5q22 10 43.5 38t31.5 51l10 23q13 38 44 61.5t67 30 69.5 7 55.5-3.5l23-4q0 38 .5 88.5t.5 54.5q0 18-13 30t-40 7q-232-77-378.5-277.5t-146.5-451.5q0-209 103-385.5t279.5-279.5 385.5-103zm-477 1103q3-7-7-12-10-3-13 2-3 7 7 12 9 6 13-2zm31 34q7-5-2-16-10-9-16-3-7 5 2 16 10 10 16 3zm30 45q9-7 0-19-8-13-17-6-9 5 0 18t17 7zm42 42q8-8-4-19-12-12-20-3-9 8 4 19 12 12 20 3zm57 25q3-11-13-16-15-4-19 7t13 15q15 6 19-6zm63 5q0-13-17-11-16 0-16 11 0 13 17 11 16 0 16-11zm58-10q-2-11-18-9-16 3-14 15t18 8 14-14z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                    </li>
+                </ul>
+            </header>
+        </div>
+
+        <script>
+            const message = document.querySelector("#message");
+            const hours = new Date().getHours();
+            if (hours <= 9) {
+                message.innerText = "Good morning,";
+            }
+            if (hours >= 17) {
+                message.innerText = "Good evening,";
+            }
+        </script>
+
+    </body>
+</html>
